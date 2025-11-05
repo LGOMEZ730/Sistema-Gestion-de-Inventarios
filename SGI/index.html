@@ -1,0 +1,144 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGI | Login</title>
+      <link rel="icon" href="img/SGI.ICO" type="img/SGI.ICO">
+    <style>
+        :root {
+            --verde-oscuro: #0b2e13;
+            --verde-claro: #05230c;
+            --blanco: #ffffff;
+            --gris-claro: #f2f2f2;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--verde-oscuro);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            background-color: var(--verde-claro);
+            color: var(--blanco);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-box {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .login-box h2 {
+            margin-bottom: 5px;
+            color: var(--verde-oscuro);
+        }
+        h2{
+            margin: top 0px;;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: var(--verde-claro);
+            color: var(--blanco);
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        a {
+            margin-top: 10px;
+            display: block;
+            font-size: 14px;
+            color: var(--verde-claro);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: #06250d;
+            color: var(--blanco);
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        SISTEMA DE GESTIÓN DE INVENTARIO
+    </header>
+
+    <div class="login-box">
+          <img src="SGI.gif" alt="SGI" width="200" height="110">
+        <h2>Iniciar Sesión</h2>
+      
+        <form action="procesar_login.php" method="POST">
+            <label for="dni">DNI</label>
+            <input type="text" name="dni" id="dni" required>
+
+            <label for="password">Contraseña</label>
+            <input type="password" name="password" id="password" required>
+
+            <button type="submit">Ingresar</button>
+        </form>
+        <a href="recuperar_contraseña.php">¿Olvidaste tu contraseña?</a>
+
+    </div>
+
+    <footer>
+        DESARROLLADO POR: CABO GOMEZ LUCA - ESCUADRÓN 39 - G.N.A.
+    </footer>
+</body>
+</html>
